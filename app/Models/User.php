@@ -32,6 +32,7 @@ class User extends Authenticatable implements FilamentUser, HasTenants
         'name',
         'email',
         'phone',
+        'telegram_chat_id',
         'job_title',
         'avatar_path',
         'is_active',

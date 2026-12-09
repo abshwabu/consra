@@ -4,6 +4,9 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
 use App\Models\Project;
+use App\Models\User;
+use App\Models\WbsItem;
+use App\Services\WorkloadService;
 use App\Support\Date\EthiopianDate;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,4 +31,18 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'baselineItems' => $baseline?->items->keyBy('wbs_item_id') ?? (object) [],
         ]);
     })->name('projects.gantt');
+
+    Route::get('/my-tasks', function (WorkloadService $workloadService) {
+        $tasks = WbsItem::query()
+            ->whereIn('node_type', [WbsItem::TYPE_TASK, WbsItem::TYPE_MILESTONE])
+            ->orderByRaw('COALESCE(due_date, planned_end_date) ASC')
+            ->get(['id', 'project_id', 'code', 'title', 'status', 'priority', 'assigned_to', 'progress_percent', 'due_date', 'planned_end_date']);
+
+        return Inertia::render('Tasks/MyTasks', [
+            'tasks' => $tasks,
+            'projects' => Project::query()->get(['id', 'code', 'name']),
+            'users' => User::query()->where('is_active', true)->get(['id', 'name']),
+            'workload' => $workloadService->summary(),
+        ]);
+    })->name('tasks.my-tasks');
 });

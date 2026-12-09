@@ -7,10 +7,13 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ClientController;
 use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\CompanySettingController;
+use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
+use App\Http\Controllers\Api\V1\SubcontractorController;
+use App\Http\Controllers\Api\V1\TaskAccountabilityController;
 use App\Http\Controllers\Api\V1\TaskDependencyController;
 use App\Http\Controllers\Api\V1\TaxRateController;
 use App\Http\Controllers\Api\V1\WbsItemController;
@@ -78,5 +81,18 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/baselines', [ScheduleBaselineController::class, 'store'])->name('api.v1.baselines.store');
             Route::get('/baselines/{scheduleBaseline}/compare', [ScheduleBaselineController::class, 'compare'])->name('api.v1.baselines.compare');
         });
+
+        // Module 03: Task Assignment, RACI, Blockers, Time Logging & Workload
+        Route::apiResource('subcontractors', SubcontractorController::class)->only(['index', 'store', 'destroy']);
+        Route::apiResource('crews', CrewController::class)->only(['index', 'store', 'destroy']);
+        Route::get('/my-tasks', [TaskAccountabilityController::class, 'myTasks'])->name('api.v1.my-tasks');
+        Route::get('/workload', [TaskAccountabilityController::class, 'workload'])->name('api.v1.workload');
+        Route::get('/wbs/{wbsItem}/accountability', [TaskAccountabilityController::class, 'accountability'])->name('api.v1.wbs.accountability');
+        Route::post('/wbs/{wbsItem}/assign', [TaskAccountabilityController::class, 'assign'])->name('api.v1.wbs.assign');
+        Route::post('/wbs/{wbsItem}/reassign', [TaskAccountabilityController::class, 'reassign'])->name('api.v1.wbs.reassign');
+        Route::post('/wbs/{wbsItem}/approve', [TaskAccountabilityController::class, 'approve'])->name('api.v1.wbs.approve');
+        Route::post('/wbs/{wbsItem}/blockers', [TaskAccountabilityController::class, 'reportBlocker'])->name('api.v1.wbs.blockers.store');
+        Route::post('/task-blockers/{blocker}/resolve', [TaskAccountabilityController::class, 'resolveBlocker'])->name('api.v1.blockers.resolve');
+        Route::post('/wbs/{wbsItem}/time-logs', [TaskAccountabilityController::class, 'logTime'])->name('api.v1.wbs.time-logs.store');
     });
 });

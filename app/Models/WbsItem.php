@@ -37,14 +37,19 @@ class WbsItem extends Model
         'description',
         'sort_order',
         'assigned_to',
+        'approved_by',
+        'approved_at',
         'planned_start_date',
         'planned_end_date',
+        'due_date',
         'duration_days',
         'is_milestone',
         'budget_amount',
         'effort_hours',
         'progress_percent',
         'status',
+        'priority',
+        'blocked_reason',
         'early_start',
         'early_finish',
         'late_start',
@@ -57,8 +62,10 @@ class WbsItem extends Model
     {
         return [
             'sort_order' => 'integer',
+            'approved_at' => 'datetime',
             'planned_start_date' => 'date',
             'planned_end_date' => 'date',
+            'due_date' => 'date',
             'duration_days' => 'integer',
             'is_milestone' => 'boolean',
             'budget_amount' => 'decimal:2',
@@ -91,6 +98,36 @@ class WbsItem extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(TaskAssignment::class);
+    }
+
+    public function activeAssignments(): HasMany
+    {
+        return $this->hasMany(TaskAssignment::class)->where('is_active', true);
+    }
+
+    public function assignmentHistories(): HasMany
+    {
+        return $this->hasMany(TaskAssignmentHistory::class)->orderByDesc('changed_at');
+    }
+
+    public function blockers(): HasMany
+    {
+        return $this->hasMany(TaskBlocker::class)->latest();
+    }
+
+    public function timeLogs(): HasMany
+    {
+        return $this->hasMany(TaskTimeLog::class)->latest('work_date');
     }
 
     public function predecessorLinks(): HasMany

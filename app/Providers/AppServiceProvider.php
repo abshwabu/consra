@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Contracts\Notifications\SmsChannelInterface;
+use App\Contracts\Notifications\TelegramChannelInterface;
+use App\Services\Notifications\LogSmsChannel;
+use App\Services\Notifications\LogTelegramChannel;
 use App\Support\Date\EthiopianDate;
 use App\Support\Tenancy\TenantContext;
 use Carbon\Carbon;
@@ -16,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(TenantContext::class);
+        $this->app->bind(SmsChannelInterface::class, LogSmsChannel::class);
+        $this->app->bind(TelegramChannelInterface::class, LogTelegramChannel::class);
     }
 
     /**
