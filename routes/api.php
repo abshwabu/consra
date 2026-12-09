@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\FinanceReportController;
 use App\Http\Controllers\Api\V1\FleetController;
+use App\Http\Controllers\Api\V1\HrPayrollController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\ProjectController;
@@ -181,6 +182,18 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/equipment/{equipment}/breakdowns', [FleetController::class, 'reportBreakdown']);
             Route::post('/breakdowns/{breakdown}/resolve', [FleetController::class, 'resolveBreakdown']);
             Route::get('/utilization', [FleetController::class, 'utilization']);
+        });
+
+        // Module 09: HR, Labor & Payroll
+        Route::prefix('hr')->group(function (): void {
+            Route::get('/employees', [HrPayrollController::class, 'employees']);
+            Route::post('/employees', [HrPayrollController::class, 'storeEmployee']);
+            Route::post('/attendance/sync', [HrPayrollController::class, 'syncAttendance']);
+            Route::post('/timesheets', [HrPayrollController::class, 'storeTimesheet']);
+            Route::post('/payroll-runs', [HrPayrollController::class, 'runPayroll']);
+            Route::post('/payroll-runs/{payrollRun}/post', [HrPayrollController::class, 'postPayroll']);
+            Route::get('/payslips/{payslip}/pdf', [HrPayrollController::class, 'payslipPdf']);
+            Route::post('/leaves', [HrPayrollController::class, 'storeLeave']);
         });
     });
 });

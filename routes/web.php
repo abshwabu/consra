@@ -3,6 +3,8 @@
 use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
+use App\Models\Employee;
+use App\Models\PayrollRun;
 use App\Models\Project;
 use App\Models\PurchaseOrder;
 use App\Models\StockAlert;
@@ -80,4 +82,11 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'utilization' => $fleetService->utilizationReport(),
         ]);
     })->name('fleet.index');
+
+    Route::get('/hr', function () {
+        return Inertia::render('Hr/Index', [
+            'employees' => Employee::query()->orderBy('employee_number')->get(),
+            'payrollRuns' => PayrollRun::query()->latest()->get(),
+        ]);
+    })->name('hr.index');
 });
