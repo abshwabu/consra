@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\FinanceReportController;
+use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
@@ -153,6 +154,21 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/purchase-orders/{purchaseOrder}/match/{vendorBill}', [ProcurementController::class, 'threeWayMatch']);
             Route::post('/projects/{project}/subcontracts', [ProcurementController::class, 'storeSubcontract']);
             Route::post('/subcontracts/{subcontract}/certify', [ProcurementController::class, 'certifySubcontract']);
+        });
+
+        // Module 07: Inventory & Site Materials
+        Route::prefix('inventory')->group(function (): void {
+            Route::get('/items', [InventoryController::class, 'items']);
+            Route::post('/items', [InventoryController::class, 'storeItem']);
+            Route::get('/items/{item}/label', [InventoryController::class, 'itemLabel']);
+            Route::get('/warehouses', [InventoryController::class, 'warehouses']);
+            Route::post('/warehouses', [InventoryController::class, 'storeWarehouse']);
+            Route::get('/warehouses/{warehouse}/label', [InventoryController::class, 'warehouseLabel']);
+            Route::post('/receive', [InventoryController::class, 'receive']);
+            Route::post('/issue', [InventoryController::class, 'issue']);
+            Route::post('/transfer', [InventoryController::class, 'transfer']);
+            Route::get('/warehouses/{warehouse}/items/{item}/balance', [InventoryController::class, 'balance']);
+            Route::get('/projects/{project}/boq-variance', [InventoryController::class, 'boqVariance']);
         });
     });
 });

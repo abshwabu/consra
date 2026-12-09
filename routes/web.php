@@ -5,9 +5,11 @@ use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
 use App\Models\Project;
 use App\Models\PurchaseOrder;
+use App\Models\StockAlert;
 use App\Models\Subcontract;
 use App\Models\User;
 use App\Models\Vendor;
+use App\Models\WarehouseStock;
 use App\Models\WbsItem;
 use App\Services\BudgetService;
 use App\Services\WorkloadService;
@@ -64,4 +66,11 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'vendors' => Vendor::query()->orderBy('name')->get(),
         ]);
     })->name('procurement.index');
+
+    Route::get('/inventory', function () {
+        return Inertia::render('Inventory/Index', [
+            'stocks' => WarehouseStock::query()->with(['warehouse', 'item'])->get(),
+            'alerts' => StockAlert::query()->latest('triggered_at')->limit(10)->get(),
+        ]);
+    })->name('inventory.index');
 });

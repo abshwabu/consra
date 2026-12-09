@@ -14,12 +14,24 @@ class StockMovement extends Model
         'company_id',
         'project_id',
         'grn_id',
+        'item_id',
+        'warehouse_id',
+        'destination_warehouse_id',
+        'wbs_item_id',
+        'cost_code_id',
+        'boq_item_id',
+        'reference_number',
         'item_code',
         'description',
         'unit',
         'quantity',
+        'signed_quantity',
         'unit_cost',
+        'total_cost',
         'movement_type',
+        'wastage_reason',
+        'notes',
+        'created_by',
         'moved_at',
     ];
 
@@ -27,7 +39,9 @@ class StockMovement extends Model
     {
         return [
             'quantity' => 'decimal:4',
+            'signed_quantity' => 'decimal:4',
             'unit_cost' => 'decimal:4',
+            'total_cost' => 'decimal:2',
             'moved_at' => 'datetime',
         ];
     }
@@ -35,5 +49,15 @@ class StockMovement extends Model
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function item(): BelongsTo
+    {
+        return $this->belongsTo(Item::class);
+    }
+
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class);
     }
 }
