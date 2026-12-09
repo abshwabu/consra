@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\V1\FleetController;
 use App\Http\Controllers\Api\V1\HrPayrollController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ProcurementController;
+use App\Http\Controllers\Api\V1\SiteOperationsController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
 use App\Http\Controllers\Api\V1\SubcontractorController;
@@ -194,6 +195,25 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/payroll-runs/{payrollRun}/post', [HrPayrollController::class, 'postPayroll']);
             Route::get('/payslips/{payslip}/pdf', [HrPayrollController::class, 'payslipPdf']);
             Route::post('/leaves', [HrPayrollController::class, 'storeLeave']);
+        });
+
+        // Module 10: Site Operations, Quality, Safety, RFIs, Change Orders & Meetings
+        Route::prefix('site-ops')->group(function (): void {
+            Route::post('/projects/{project}/daily-reports', [SiteOperationsController::class, 'storeDailyReport']);
+            Route::get('/daily-reports/{dailySiteReport}/pdf', [SiteOperationsController::class, 'dailyReportPdf']);
+            Route::post('/projects/{project}/inspections', [SiteOperationsController::class, 'storeInspection']);
+            Route::post('/projects/{project}/ncrs', [SiteOperationsController::class, 'storeNcr']);
+            Route::post('/projects/{project}/snags', [SiteOperationsController::class, 'storeSnag']);
+            Route::post('/projects/{project}/incidents', [SiteOperationsController::class, 'storeIncident']);
+            Route::post('/projects/{project}/permits', [SiteOperationsController::class, 'storePermit']);
+            Route::post('/projects/{project}/rfis', [SiteOperationsController::class, 'storeRfi']);
+            Route::post('/rfis/{rfi}/answer', [SiteOperationsController::class, 'answerRfi']);
+            Route::post('/projects/{project}/submittals', [SiteOperationsController::class, 'storeSubmittal']);
+            Route::post('/projects/{project}/change-orders', [SiteOperationsController::class, 'storeChangeOrder']);
+            Route::post('/change-orders/{changeOrder}/submit', [SiteOperationsController::class, 'submitChangeOrder']);
+            Route::get('/change-orders/{changeOrder}/pdf', [SiteOperationsController::class, 'changeOrderPdf']);
+            Route::post('/projects/{project}/meetings', [SiteOperationsController::class, 'storeMeeting']);
+            Route::post('/meeting-actions/{actionItem}/convert-to-task', [SiteOperationsController::class, 'convertActionToTask']);
         });
     });
 });

@@ -3,9 +3,13 @@
 use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
+use App\Models\ChangeOrder;
+use App\Models\DailySiteReport;
 use App\Models\Employee;
 use App\Models\PayrollRun;
 use App\Models\Project;
+use App\Models\Rfi;
+use App\Models\SnagItem;
 use App\Models\PurchaseOrder;
 use App\Models\StockAlert;
 use App\Models\Subcontract;
@@ -89,4 +93,13 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'payrollRuns' => PayrollRun::query()->latest()->get(),
         ]);
     })->name('hr.index');
+
+    Route::get('/site-ops', function () {
+        return Inertia::render('SiteOps/Index', [
+            'dailyReports' => DailySiteReport::query()->with('project')->latest('report_date')->limit(15)->get(),
+            'changeOrders' => ChangeOrder::query()->latest()->limit(15)->get(),
+            'snags' => SnagItem::query()->latest()->limit(15)->get(),
+            'rfis' => Rfi::query()->latest()->limit(15)->get(),
+        ]);
+    })->name('site-ops.index');
 });
