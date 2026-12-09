@@ -16,7 +16,7 @@ class SetWebTenantContext
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::hasUser() && $this->tenantContext->getCompanyId() === null) {
+        if ($this->tenantContext->getCompanyId() === null && Auth::check()) {
             $companyId = Auth::user()?->company_id;
             if ($companyId !== null) {
                 $this->tenantContext->setCompanyId((int) $companyId);

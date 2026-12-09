@@ -44,7 +44,7 @@ class TenantContext
             return $this->companyId;
         }
 
-        if (Auth::hasUser()) {
+        if (Auth::check()) {
             $user = Auth::user();
             if ($user && $user->company_id) {
                 $this->setCompanyId((int) $user->company_id);

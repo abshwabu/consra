@@ -109,4 +109,31 @@ class Company extends Model
     {
         return $this->hasMany(TaxRate::class);
     }
+
+    public function clients(): HasMany { return $this->hasMany(Client::class); }
+    public function workCalendars(): HasMany { return $this->hasMany(WorkCalendar::class); }
+    public function projects(): HasMany { return $this->hasMany(Project::class); }
+    public function subcontractors(): HasMany { return $this->hasMany(Subcontractor::class); }
+    public function crews(): HasMany { return $this->hasMany(Crew::class); }
+    public function costCodes(): HasMany { return $this->hasMany(CostCode::class); }
+    public function projectBudgets(): HasMany { return $this->hasMany(ProjectBudget::class); }
+    public function accounts(): HasMany { return $this->hasMany(Account::class); }
+    public function journalEntries(): HasMany { return $this->hasMany(JournalEntry::class); }
+    public function vendors(): HasMany { return $this->hasMany(Vendor::class); }
+    public function purchaseOrders(): HasMany { return $this->hasMany(PurchaseOrder::class); }
+    public function subcontracts(): HasMany { return $this->hasMany(Subcontract::class); }
+    public function items(): HasMany { return $this->hasMany(Item::class); }
+    public function warehouses(): HasMany { return $this->hasMany(Warehouse::class); }
+    public function equipment(): HasMany { return $this->hasMany(Equipment::class); }
+    public function employees(): HasMany { return $this->hasMany(Employee::class); }
+    public function payrollRuns(): HasMany { return $this->hasMany(PayrollRun::class); }
+    public function dailySiteReports(): HasMany { return $this->hasMany(DailySiteReport::class); }
+    public function changeOrders(): HasMany { return $this->hasMany(ChangeOrder::class); }
+    public function documents(): HasMany { return $this->hasMany(Document::class); }
+    public function drawings(): HasMany { return $this->hasMany(Drawing::class); }
+    public function projectRisks(): HasMany { return $this->hasMany(ProjectRisk::class); }
+    public function approvalWorkflows(): HasMany { return $this->hasMany(ApprovalWorkflow::class); }
+    public function approvalRequests(): HasMany { return $this->hasMany(ApprovalRequest::class); }
+    public function auditLogs(): HasMany { return $this->hasMany(AuditLog::class); }
+    public function dummyExpenses(): HasMany { return $this->hasMany(DummyExpense::class); }
 }
