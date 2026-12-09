@@ -23,6 +23,7 @@ use App\Models\WarehouseStock;
 use App\Models\WbsItem;
 use App\Services\BudgetService;
 use App\Services\FleetService;
+use App\Services\ReportingService;
 use App\Services\WorkloadService;
 use App\Support\Date\EthiopianDate;
 use Illuminate\Support\Facades\Route;
@@ -115,4 +116,20 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'folders' => DocumentFolder::query()->orderBy('name')->get(),
         ]);
     })->name('documents.index');
+
+    Route::get('/dashboards/executive', function (ReportingService $reportingService) {
+        $firstProject = Project::query()->first();
+
+        return Inertia::render('Dashboards/Executive', [
+            'executive' => $reportingService->executiveDashboard(),
+            'health' => $firstProject ? $reportingService->projectHealth($firstProject) : null,
+            'accountability' => $reportingService->accountabilityReport()->all(),
+        ]);
+    })->name('dashboards.executive');
+
+    Route::get('/client-portal/projects/{project}', function (Project $project, ReportingService $reportingService) {
+        return Inertia::render('ClientPortal/Show', [
+            'portal' => $reportingService->clientPortal($project),
+        ]);
+    })->name('client-portal.show');
 });

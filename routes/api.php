@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\V1\FleetController;
 use App\Http\Controllers\Api\V1\HrPayrollController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ProcurementController;
+use App\Http\Controllers\Api\V1\ReportingController;
 use App\Http\Controllers\Api\V1\SiteOperationsController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
@@ -244,5 +245,20 @@ Route::prefix('v1')->group(function (): void {
 
             Route::post('/share-links', [DocumentManagementController::class, 'createShareLink']);
         });
+
+        // Module 12: Dashboards, Earned Value, Risk Register, Report Builder & Client Portal
+        Route::prefix('reports')->group(function (): void {
+            Route::get('/executive', [ReportingController::class, 'executive']);
+            Route::get('/accountability', [ReportingController::class, 'accountability']);
+            Route::get('/projects/{project}/health', [ReportingController::class, 'projectHealth']);
+            Route::get('/projects/{project}/evm', [ReportingController::class, 'earnedValue']);
+            Route::get('/projects/{project}/risks', [ReportingController::class, 'indexRisks']);
+            Route::post('/projects/{project}/risks', [ReportingController::class, 'storeRisk']);
+            Route::post('/saved', [ReportingController::class, 'storeSavedReport']);
+            Route::get('/saved/{savedReport}/export', [ReportingController::class, 'exportSavedReport']);
+            Route::post('/run-scheduled', [ReportingController::class, 'runScheduledReports']);
+        });
+
+        Route::get('/client-portal/projects/{project}', [ReportingController::class, 'clientPortal']);
     });
 });

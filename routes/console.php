@@ -12,3 +12,4 @@ Artisan::command('inspire', function () {
 
 Schedule::job(new DetectOverdueTasksJob())->dailyAt('08:00');
 Schedule::job(new DetectOverdueMaintenanceJob())->dailyAt('08:15');
+Schedule::command('reports:run-scheduled')->dailyAt('07:00');
