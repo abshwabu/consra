@@ -4,9 +4,12 @@ use App\Http\Controllers\Api\V1\ApprovalController;
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BoqController;
+use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\ClientController;
 use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\CompanySettingController;
+use App\Http\Controllers\Api\V1\CostCodeController;
 use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
@@ -94,5 +97,26 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/wbs/{wbsItem}/blockers', [TaskAccountabilityController::class, 'reportBlocker'])->name('api.v1.wbs.blockers.store');
         Route::post('/task-blockers/{blocker}/resolve', [TaskAccountabilityController::class, 'resolveBlocker'])->name('api.v1.blockers.resolve');
         Route::post('/wbs/{wbsItem}/time-logs', [TaskAccountabilityController::class, 'logTime'])->name('api.v1.wbs.time-logs.store');
+
+        // Module 04: Cost Codes, BOQ, Project Budgets, Commitments, Actuals & Variance
+        Route::apiResource('cost-codes', CostCodeController::class)->only(['index', 'store', 'destroy']);
+        Route::prefix('projects/{project}')->group(function (): void {
+            Route::get('/boq', [BoqController::class, 'index'])->name('api.v1.boq.index');
+            Route::post('/boq', [BoqController::class, 'store'])->name('api.v1.boq.store');
+            Route::get('/boq/export', [BoqController::class, 'export'])->name('api.v1.boq.export');
+            Route::post('/boq/import', [BoqController::class, 'import'])->name('api.v1.boq.import');
+            Route::delete('/boq/{boqItem}', [BoqController::class, 'destroy'])->name('api.v1.boq.destroy');
+
+            Route::get('/budgets', [BudgetController::class, 'index'])->name('api.v1.budgets.index');
+            Route::post('/budgets/from-boq', [BudgetController::class, 'createFromBoq'])->name('api.v1.budgets.from-boq');
+            Route::post('/budgets/{projectBudget}/approve', [BudgetController::class, 'approve'])->name('api.v1.budgets.approve');
+            Route::get('/variance', [BudgetController::class, 'variance'])->name('api.v1.budgets.variance');
+
+            Route::post('/commitments', [BudgetController::class, 'postCommitment'])->name('api.v1.commitments.store');
+            Route::post('/actuals', [BudgetController::class, 'postActual'])->name('api.v1.actuals.store');
+            Route::post('/budget-changes', [BudgetController::class, 'storeChangeRequest'])->name('api.v1.budget-changes.store');
+        });
+        Route::post('/budget-changes/{budgetChangeRequest}/submit', [BudgetController::class, 'submitChangeRequest'])
+            ->name('api.v1.budget-changes.submit');
     });
 });

@@ -76,6 +76,8 @@ class Company extends Model
                     'is_active' => true,
                 ]
             );
+
+            CostCode::seedDefaultsForCompany($company);
         });
     }
 

@@ -6,6 +6,7 @@ use App\Http\Resources\WbsItemResource;
 use App\Models\Project;
 use App\Models\User;
 use App\Models\WbsItem;
+use App\Services\BudgetService;
 use App\Services\WorkloadService;
 use App\Support\Date\EthiopianDate;
 use Illuminate\Support\Facades\Route;
@@ -45,4 +46,11 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'workload' => $workloadService->summary(),
         ]);
     })->name('tasks.my-tasks');
+
+    Route::get('/projects/{project}/budget-variance', function (Project $project, BudgetService $budgetService) {
+        return Inertia::render('Projects/BudgetVariance', [
+            'project' => (new ProjectResource($project))->resolve(),
+            'report' => $budgetService->varianceReport($project),
+        ]);
+    })->name('projects.budget-variance');
 });
