@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 defineProps({
     stocks: Array,
@@ -9,7 +10,8 @@ defineProps({
 
 <template>
     <Head title="Inventory & Site Stores" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout title="Inventory & Site Materials">
+    <div class="space-y-6">
         <header>
             <h1 class="text-2xl font-bold text-slate-900">Inventory & Site Materials</h1>
             <p class="text-sm text-slate-600">Warehouse balances (weighted-average costing), site stores, and min-stock alerts</p>
@@ -45,4 +47,5 @@ defineProps({
             </table>
         </div>
     </div>
+    </AppLayout>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 defineProps({
     employees: Array,
@@ -9,7 +10,8 @@ defineProps({
 
 <template>
     <Head title="HR, Labor & Payroll" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout title="HR, Labor & Payroll">
+    <div class="space-y-6">
         <header>
             <h1 class="text-2xl font-bold text-slate-900">HR, Labor & Payroll</h1>
             <p class="text-sm text-slate-600">Employees, daily labor, attendance, and Ethiopian payroll runs</p>
@@ -41,4 +43,5 @@ defineProps({
             </table>
         </div>
     </div>
+    </AppLayout>
 </template>

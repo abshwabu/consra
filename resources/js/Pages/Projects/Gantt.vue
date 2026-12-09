@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 const props = defineProps({
     project: Object,
@@ -167,7 +168,8 @@ async function onDragEnd() {
 
 <template>
     <Head :title="`Gantt — ${project.name}`" />
-    <div class="min-h-screen bg-slate-50 p-6">
+    <AppLayout :title="`Gantt — ${project.code}`">
+    <div>
         <header class="mb-4 flex items-center justify-between">
             <div>
                 <h1 class="text-xl font-bold text-slate-900">{{ project.code }} — {{ project.name }}</h1>
@@ -267,4 +269,5 @@ async function onDragEnd() {
             </div>
         </div>
     </div>
+    </AppLayout>
 </template>

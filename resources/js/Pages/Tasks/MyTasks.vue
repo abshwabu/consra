@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 const props = defineProps({
     tasks: Array,
@@ -50,7 +51,8 @@ async function openAccountability(task) {
 
 <template>
     <Head title="My Tasks & Accountability" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout title="My Tasks & Accountability">
+    <div class="space-y-6">
         <header class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900">My Tasks & Accountability</h1>
@@ -193,4 +195,5 @@ async function openAccountability(task) {
             </div>
         </div>
     </div>
+    </AppLayout>
 </template>

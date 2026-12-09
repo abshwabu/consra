@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 defineProps({
     purchaseOrders: Array,
@@ -10,7 +11,8 @@ defineProps({
 
 <template>
     <Head title="Procurement & Subcontracts" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout title="Procurement & Subcontractors">
+    <div class="space-y-6">
         <header>
             <h1 class="text-2xl font-bold text-slate-900">Procurement & Subcontractors</h1>
             <p class="text-sm text-slate-600">Purchase orders, budget checks, GRNs, and subcontractor certificates</p>
@@ -45,4 +47,5 @@ defineProps({
             </table>
         </div>
     </div>
+    </AppLayout>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 defineProps({
     project: Object,
@@ -13,7 +14,8 @@ function formatMoney(val, currency = 'ETB') {
 
 <template>
     <Head :title="`Budget Variance — ${project.name}`" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout :title="`Budget Variance — ${project.code}`">
+    <div class="space-y-6">
         <header class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900">{{ project.code }} — Budget Variance Report</h1>
@@ -105,4 +107,5 @@ function formatMoney(val, currency = 'ETB') {
             </div>
         </div>
     </div>
+    </AppLayout>
 </template>
