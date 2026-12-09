@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AccountingController;
 use App\Http\Controllers\Api\V1\ApprovalController;
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\Api\V1\CostCodeController;
 use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
+use App\Http\Controllers\Api\V1\FinanceReportController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
 use App\Http\Controllers\Api\V1\SubcontractorController;
@@ -118,5 +120,23 @@ Route::prefix('v1')->group(function (): void {
         });
         Route::post('/budget-changes/{budgetChangeRequest}/submit', [BudgetController::class, 'submitChangeRequest'])
             ->name('api.v1.budget-changes.submit');
+
+        // Module 05: Finance, GL, AP, AR, Progress Billing & Reports
+        Route::prefix('finance')->group(function (): void {
+            Route::get('/accounts', [AccountingController::class, 'accounts']);
+            Route::post('/fiscal-periods/{fiscalPeriod}/close', [AccountingController::class, 'closePeriod']);
+            Route::post('/journals', [AccountingController::class, 'postJournal']);
+            Route::post('/vendor-bills', [AccountingController::class, 'storeVendorBill']);
+            Route::post('/vendor-bills/{vendorBill}/pay', [AccountingController::class, 'payVendorBill']);
+            Route::post('/projects/{project}/ipc', [AccountingController::class, 'storeIpc']);
+
+            Route::get('/reports/trial-balance', [FinanceReportController::class, 'trialBalance']);
+            Route::get('/reports/trial-balance/export', [FinanceReportController::class, 'exportTrialBalance']);
+            Route::get('/reports/pnl', [FinanceReportController::class, 'profitAndLoss']);
+            Route::get('/reports/balance-sheet', [FinanceReportController::class, 'balanceSheet']);
+            Route::get('/reports/aging', [FinanceReportController::class, 'aging']);
+            Route::get('/reports/wip', [FinanceReportController::class, 'wip']);
+            Route::get('/projects/{project}/cash-flow', [FinanceReportController::class, 'projectCashFlow']);
+        });
     });
 });

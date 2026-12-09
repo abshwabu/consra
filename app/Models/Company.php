@@ -78,6 +78,7 @@ class Company extends Model
             );
 
             CostCode::seedDefaultsForCompany($company);
+            Account::seedDefaultsForCompany($company);
         });
     }
 
