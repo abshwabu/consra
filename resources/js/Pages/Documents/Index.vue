@@ -1,5 +1,7 @@
 <script setup>
+import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 const props = defineProps({
     documents: { type: Array, default: () => [] },
@@ -41,7 +43,9 @@ function openPreview(item, type) {
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <Head title="Documents & Drawings — Consra ERP" />
+    <AppLayout title="Document & Drawing Management">
+    <div class="space-y-6">
         <header class="flex flex-wrap items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900">Document & Drawing Management</h1>
@@ -144,4 +148,5 @@ function openPreview(item, type) {
             </div>
         </div>
     </div>
+    </AppLayout>
 </template>

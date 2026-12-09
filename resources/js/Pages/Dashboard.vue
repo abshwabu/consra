@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
 
             <div class="flex items-center gap-3">
                 <a
-                    href="/admin"
+                    href="/workspace"
                     class="rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110"
                 >
                     Open Workspace
@@ -180,10 +180,10 @@ onBeforeUnmount(() => {
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center gap-4">
                     <a
-                        href="/admin"
+                        href="/workspace"
                         class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5 hover:brightness-110"
                     >
-                        Launch Admin Panel
+                        Open Workspace
                         <span aria-hidden="true">→</span>
                     </a>
                     <a

@@ -1,5 +1,6 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 defineProps({
     dailyReports: Array,
@@ -11,7 +12,8 @@ defineProps({
 
 <template>
     <Head title="Site Operations, Quality & Safety" />
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <AppLayout title="Site Operations, Quality & Safety">
+    <div class="space-y-6">
         <header>
             <h1 class="text-2xl font-bold text-slate-900">Site Operations, Quality & Safety</h1>
             <p class="text-sm text-slate-600">Daily site logs, snags, RFIs, safety, and change orders</p>
@@ -45,4 +47,5 @@ defineProps({
             </div>
         </div>
     </div>
+    </AppLayout>
 </template>

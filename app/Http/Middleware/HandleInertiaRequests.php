@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Date\EthiopianDate;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -34,6 +35,7 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'tenant' => $tenantContext->getCompany()?->only(['id', 'name', 'slug', 'code']),
+            'dates' => EthiopianDate::dualDisplay(now()),
         ];
     }
 }

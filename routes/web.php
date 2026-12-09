@@ -4,6 +4,7 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
 use App\Models\ChangeOrder;
+use App\Models\Client;
 use App\Models\ContractDocument;
 use App\Models\DailySiteReport;
 use App\Models\Document;
@@ -12,6 +13,7 @@ use App\Models\Drawing;
 use App\Models\Employee;
 use App\Models\PayrollRun;
 use App\Models\Project;
+use App\Models\ProjectRisk;
 use App\Models\Rfi;
 use App\Models\SnagItem;
 use App\Models\PurchaseOrder;
@@ -26,6 +28,8 @@ use App\Services\FleetService;
 use App\Services\ReportingService;
 use App\Services\WorkloadService;
 use App\Support\Date\EthiopianDate;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -36,7 +40,73 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/login', fn () => Inertia::render('Auth/Login'))->name('login');
+
+Route::post('/login', function (Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required', 'string'],
+    ]);
+
+    if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        return back()->withErrors(['email' => 'Invalid email or password.'])->onlyInput('email');
+    }
+
+    $request->session()->regenerate();
+
+    return redirect()->intended('/workspace');
+});
+
+Route::post('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/');
+})->name('logout');
+
 Route::middleware(['auth', 'tenant'])->group(function (): void {
+    Route::get('/workspace', function () {
+        $projects = Project::query()->latest()->limit(10)->get();
+
+        return Inertia::render('Workspace/Home', [
+            'stats' => [
+                'projects_count' => Project::query()->count(),
+                'contract_value' => (float) Project::query()->sum('contract_value'),
+                'open_tasks' => WbsItem::query()->whereIn('node_type', [WbsItem::TYPE_TASK, WbsItem::TYPE_MILESTONE])->whereNotIn('status', ['done', 'completed'])->count(),
+                'open_risks' => ProjectRisk::query()->whereNotIn('status', ['closed'])->count(),
+            ],
+            'projects' => $projects,
+        ]);
+    })->name('workspace.home');
+
+    Route::get('/projects', function () {
+        return Inertia::render('Projects/Index', [
+            'projects' => Project::query()->latest()->get(),
+            'clients' => Client::query()->orderBy('name')->get(['id', 'name']),
+        ]);
+    })->name('projects.index');
+
+    Route::post('/projects', function (Request $request) {
+        $validated = $request->validate([
+            'code' => ['required', 'string', 'max:64'],
+            'name' => ['required', 'string', 'max:255'],
+            'client_id' => ['nullable', 'exists:clients,id'],
+            'site_location' => ['nullable', 'string', 'max:255'],
+            'contract_value' => ['nullable', 'numeric', 'min:0'],
+            'type' => ['nullable', 'string', 'max:32'],
+        ]);
+
+        Project::create([
+            ...$validated,
+            'company_id' => $request->user()->company_id,
+            'project_manager_id' => $request->user()->id,
+            'status' => 'active',
+            'currency' => 'ETB',
+        ]);
+
+        return redirect('/projects');
+    })->name('projects.store');
     Route::get('/projects/{project}/gantt', function (Project $project) {
         $items = $project->wbsItems()->orderBy('sort_order')->get();
         $dependencies = $project->dependencies()->get();

@@ -1,5 +1,7 @@
 <script setup>
+import { Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import AppLayout from '../../Layouts/AppLayout.vue';
 
 const props = defineProps({
     executive: { type: Object, required: true },
@@ -36,7 +38,9 @@ function ragClass(rag) {
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-50 p-6 space-y-6">
+    <Head title="Executive & EVM — Consra ERP" />
+    <AppLayout title="Executive & Earned Value Dashboard">
+    <div class="space-y-6">
         <header>
             <h1 class="text-2xl font-bold text-slate-900">Executive & Earned Value Dashboard</h1>
             <p class="text-sm text-slate-600">Portfolio cash position, profitability ranking, EVM S-curve, and accountability.</p>
@@ -140,4 +144,5 @@ function ragClass(rag) {
             </div>
         </section>
     </div>
+    </AppLayout>
 </template>
