@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\V1\FinanceReportController;
 use App\Http\Controllers\Api\V1\FleetController;
 use App\Http\Controllers\Api\V1\HrPayrollController;
 use App\Http\Controllers\Api\V1\InventoryController;
+use App\Http\Controllers\Api\V1\MobileSyncController;
 use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\ReportingController;
 use App\Http\Controllers\Api\V1\SiteOperationsController;
@@ -260,5 +261,15 @@ Route::prefix('v1')->group(function (): void {
         });
 
         Route::get('/client-portal/projects/{project}', [ReportingController::class, 'clientPortal']);
+
+        // Module 13: Mobile Offline-First Delta Sync, Resumable Uploads & Push Tokens
+        Route::prefix('mobile')->group(function (): void {
+            Route::get('/sync/delta', [MobileSyncController::class, 'delta']);
+            Route::post('/sync/push', [MobileSyncController::class, 'push']);
+            Route::post('/uploads/init', [MobileSyncController::class, 'initUpload']);
+            Route::post('/uploads/{uploadUuid}/chunk', [MobileSyncController::class, 'uploadChunk']);
+            Route::post('/uploads/{uploadUuid}/complete', [MobileSyncController::class, 'completeUpload']);
+            Route::post('/push-tokens', [MobileSyncController::class, 'registerPushToken']);
+        });
     });
 });

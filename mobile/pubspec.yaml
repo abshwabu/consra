@@ -1,0 +1,35 @@
+name: consra_site
+description: Offline-first Flutter site operations app for Consra Construction ERP.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.7.0
+  drift: ^2.20.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  flutter_secure_storage: ^9.2.2
+  connectivity_plus: ^6.0.5
+  workmanager: ^0.5.2
+  geolocator: ^13.0.1
+  image_picker: ^1.1.2
+  record: ^5.1.2
+  mobile_scanner: ^5.2.3
+  firebase_messaging: ^15.1.3
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  drift_dev: ^2.20.0
+  build_runner: ^2.4.12
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
