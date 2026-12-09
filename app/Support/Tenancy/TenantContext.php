@@ -21,6 +21,10 @@ class TenantContext
 
         if ($companyId !== null && app()->bound(PermissionRegistrar::class)) {
             app(PermissionRegistrar::class)->setPermissionsTeamId($companyId);
+            if (Auth::hasUser() && method_exists(Auth::user(), 'unsetRelation')) {
+                Auth::user()->unsetRelation('roles');
+                Auth::user()->unsetRelation('permissions');
+            }
         }
     }
 

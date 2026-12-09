@@ -10,7 +10,9 @@ use App\Support\Date\EthiopianDate;
 use App\Support\Tenancy\TenantContext;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Permission\PermissionRegistrar;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,6 +45,24 @@ class AppServiceProvider extends ServiceProvider
 
         CarbonImmutable::macro('formatDual', function (): array {
             return EthiopianDate::dualDisplay($this);
+        });
+
+        Gate::before(function ($user) {
+            if ($user && app()->bound(PermissionRegistrar::class)) {
+                $registrar = app(PermissionRegistrar::class);
+                if ($registrar->getPermissionsTeamId() === null) {
+                    $companyId = app(TenantContext::class)->getCompanyId() ?? $user->company_id;
+                    if ($companyId !== null) {
+                        $registrar->setPermissionsTeamId($companyId);
+                        if (method_exists($user, 'unsetRelation')) {
+                            $user->unsetRelation('roles');
+                            $user->unsetRelation('permissions');
+                        }
+                    }
+                }
+            }
+
+            return null;
         });
     }
 }
