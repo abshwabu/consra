@@ -4,11 +4,17 @@ use App\Http\Controllers\Api\V1\ApprovalController;
 use App\Http\Controllers\Api\V1\AttachmentController;
 use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ClientController;
 use App\Http\Controllers\Api\V1\CommentController;
 use App\Http\Controllers\Api\V1\CompanySettingController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
+use App\Http\Controllers\Api\V1\ProjectController;
+use App\Http\Controllers\Api\V1\ScheduleBaselineController;
+use App\Http\Controllers\Api\V1\TaskDependencyController;
 use App\Http\Controllers\Api\V1\TaxRateController;
+use App\Http\Controllers\Api\V1\WbsItemController;
+use App\Http\Controllers\Api\V1\WorkCalendarController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -40,5 +46,37 @@ Route::prefix('v1')->group(function (): void {
         Route::apiResource('dummy-expenses', DummyExpenseController::class);
         Route::post('/dummy-expenses/{dummyExpense}/submit', [DummyExpenseController::class, 'submitForApproval'])
             ->name('api.v1.dummy-expenses.submit');
+
+        // Module 02: Clients, Calendars, Projects, WBS, Dependencies & Baselines
+        Route::apiResource('clients', ClientController::class);
+        Route::apiResource('work-calendars', WorkCalendarController::class)->only(['index', 'store']);
+        Route::post('/work-calendars/{workCalendar}/holidays', [WorkCalendarController::class, 'addHoliday'])
+            ->name('api.v1.work-calendars.holidays.store');
+
+        Route::apiResource('projects', ProjectController::class);
+        Route::post('/projects/{project}/members', [ProjectController::class, 'syncMember'])
+            ->name('api.v1.projects.members.sync');
+        Route::get('/projects/{project}/gantt', [ProjectController::class, 'gantt'])
+            ->name('api.v1.projects.gantt');
+        Route::post('/projects/{project}/critical-path', [ProjectController::class, 'recalculateCriticalPath'])
+            ->name('api.v1.projects.critical-path');
+        Route::post('/projects/{project}/rollup-progress', [ProjectController::class, 'recalculateProgress'])
+            ->name('api.v1.projects.rollup-progress');
+
+        Route::prefix('projects/{project}')->group(function (): void {
+            Route::get('/wbs', [WbsItemController::class, 'index'])->name('api.v1.wbs.index');
+            Route::post('/wbs', [WbsItemController::class, 'store'])->name('api.v1.wbs.store');
+            Route::post('/wbs/reorder', [WbsItemController::class, 'reorder'])->name('api.v1.wbs.reorder');
+            Route::put('/wbs/{wbsItem}', [WbsItemController::class, 'update'])->name('api.v1.wbs.update');
+            Route::post('/wbs/{wbsItem}/reschedule', [WbsItemController::class, 'reschedule'])->name('api.v1.wbs.reschedule');
+            Route::delete('/wbs/{wbsItem}', [WbsItemController::class, 'destroy'])->name('api.v1.wbs.destroy');
+
+            Route::post('/dependencies', [TaskDependencyController::class, 'store'])->name('api.v1.dependencies.store');
+            Route::delete('/dependencies/{taskDependency}', [TaskDependencyController::class, 'destroy'])->name('api.v1.dependencies.destroy');
+
+            Route::get('/baselines', [ScheduleBaselineController::class, 'index'])->name('api.v1.baselines.index');
+            Route::post('/baselines', [ScheduleBaselineController::class, 'store'])->name('api.v1.baselines.store');
+            Route::get('/baselines/{scheduleBaseline}/compare', [ScheduleBaselineController::class, 'compare'])->name('api.v1.baselines.compare');
+        });
     });
 });

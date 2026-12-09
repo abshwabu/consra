@@ -46,6 +46,16 @@ class RolesAndPermissionsSeeder extends Seeder
         'expenses.create',
         'expenses.update',
         'expenses.delete',
+        'clients.view',
+        'clients.create',
+        'clients.update',
+        'clients.delete',
+        'projects.view',
+        'projects.create',
+        'projects.update',
+        'projects.delete',
+        'wbs.view',
+        'wbs.manage',
     ];
 
     public function run(): void
@@ -83,11 +93,15 @@ class RolesAndPermissionsSeeder extends Seeder
                     'comments.view', 'comments.create',
                     'approvals.view', 'approvals.act',
                     'expenses.view', 'expenses.create', 'expenses.update',
+                    'clients.view', 'clients.create', 'clients.update',
+                    'projects.view', 'projects.create', 'projects.update',
+                    'wbs.view', 'wbs.manage',
                 ],
                 'Site Engineer' => [
                     'company.view', 'attachments.view', 'attachments.create',
                     'comments.view', 'comments.create',
                     'approvals.view', 'expenses.view', 'expenses.create',
+                    'projects.view', 'wbs.view', 'wbs.manage',
                 ],
                 'Foreman' => [
                     'company.view', 'attachments.view', 'attachments.create',
@@ -99,6 +113,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'comments.view', 'comments.create',
                     'approvals.view', 'approvals.act',
                     'expenses.view', 'expenses.create', 'expenses.update',
+                    'clients.view', 'projects.view', 'wbs.view', 'wbs.manage',
                 ],
                 'Accountant' => [
                     'company.view', 'settings.view', 'audit_logs.view',
@@ -131,6 +146,9 @@ class RolesAndPermissionsSeeder extends Seeder
                     'comments.view',
                     'approvals.view',
                     'expenses.view',
+                    'clients.view',
+                    'projects.view',
+                    'wbs.view',
                 ],
             ];
 
