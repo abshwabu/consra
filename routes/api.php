@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\FinanceReportController;
+use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\ScheduleBaselineController;
 use App\Http\Controllers\Api\V1\SubcontractorController;
@@ -137,6 +138,21 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/reports/aging', [FinanceReportController::class, 'aging']);
             Route::get('/reports/wip', [FinanceReportController::class, 'wip']);
             Route::get('/projects/{project}/cash-flow', [FinanceReportController::class, 'projectCashFlow']);
+        });
+
+        // Module 06: Procurement & Subcontractor Management
+        Route::prefix('procurement')->group(function (): void {
+            Route::get('/vendors', [ProcurementController::class, 'vendors']);
+            Route::post('/vendors', [ProcurementController::class, 'storeVendor']);
+            Route::post('/vendors/{vendor}/evaluate', [ProcurementController::class, 'evaluateVendor']);
+            Route::post('/requisitions', [ProcurementController::class, 'storeRequisition']);
+            Route::get('/rfqs/{rfq}/compare', [ProcurementController::class, 'compareRfq']);
+            Route::post('/quotations/{quotation}/po', [ProcurementController::class, 'createPoFromQuotation']);
+            Route::post('/purchase-orders/{purchaseOrder}/submit', [ProcurementController::class, 'submitPo']);
+            Route::post('/purchase-orders/{purchaseOrder}/receive', [ProcurementController::class, 'receiveGoods']);
+            Route::get('/purchase-orders/{purchaseOrder}/match/{vendorBill}', [ProcurementController::class, 'threeWayMatch']);
+            Route::post('/projects/{project}/subcontracts', [ProcurementController::class, 'storeSubcontract']);
+            Route::post('/subcontracts/{subcontract}/certify', [ProcurementController::class, 'certifySubcontract']);
         });
     });
 });

@@ -60,6 +60,8 @@ class RolesAndPermissionsSeeder extends Seeder
         'budgets.manage',
         'finance.view',
         'finance.manage',
+        'procurement.view',
+        'procurement.manage',
     ];
 
     public function run(): void
@@ -101,6 +103,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'projects.view', 'projects.create', 'projects.update',
                     'wbs.view', 'wbs.manage',
                     'budgets.view', 'budgets.manage',
+                    'procurement.view', 'procurement.manage',
                 ],
                 'Site Engineer' => [
                     'company.view', 'attachments.view', 'attachments.create',
@@ -135,6 +138,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'comments.view', 'comments.create',
                     'approvals.view', 'approvals.act',
                     'expenses.view', 'expenses.create', 'expenses.update',
+                    'procurement.view', 'procurement.manage',
                 ],
                 'Storekeeper' => [
                     'company.view', 'attachments.view', 'attachments.create',

@@ -185,8 +185,8 @@ class PostingService
             $je = $this->postJournal([
                 'entry_date' => $bill->bill_date->toDateString(),
                 'description' => "Vendor Bill {$bill->bill_number} ({$bill->vendor_name})",
-                'currency' => $bill->currency,
-                'exchange_rate' => (float) $bill->exchange_rate,
+                'currency' => $bill->currency ?: 'ETB',
+                'exchange_rate' => (float) ($bill->exchange_rate ?: 1.0),
                 'reference_type' => VendorBill::class,
                 'reference_id' => $bill->id,
             ], $lines, $actor);
@@ -201,7 +201,7 @@ class PostingService
                 'source_type' => 'invoice',
                 'reference_number' => $bill->bill_number,
                 'description' => "Vendor Bill: {$bill->vendor_name}",
-                'amount' => round((float) $bill->subtotal * (float) $bill->exchange_rate, 2),
+                'amount' => round((float) $bill->subtotal * (float) ($bill->exchange_rate ?: 1.0), 2),
                 'incurred_date' => $bill->bill_date->toDateString(),
             ]);
 

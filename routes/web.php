@@ -4,7 +4,10 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
 use App\Models\Project;
+use App\Models\PurchaseOrder;
+use App\Models\Subcontract;
 use App\Models\User;
+use App\Models\Vendor;
 use App\Models\WbsItem;
 use App\Services\BudgetService;
 use App\Services\WorkloadService;
@@ -53,4 +56,12 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'report' => $budgetService->varianceReport($project),
         ]);
     })->name('projects.budget-variance');
+
+    Route::get('/procurement', function () {
+        return Inertia::render('Procurement/Index', [
+            'purchaseOrders' => PurchaseOrder::query()->with('vendor')->latest()->get(),
+            'subcontracts' => Subcontract::query()->with('subcontractor')->latest()->get(),
+            'vendors' => Vendor::query()->orderBy('name')->get(),
+        ]);
+    })->name('procurement.index');
 });
