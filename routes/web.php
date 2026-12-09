@@ -12,6 +12,7 @@ use App\Models\Vendor;
 use App\Models\WarehouseStock;
 use App\Models\WbsItem;
 use App\Services\BudgetService;
+use App\Services\FleetService;
 use App\Services\WorkloadService;
 use App\Support\Date\EthiopianDate;
 use Illuminate\Support\Facades\Route;
@@ -73,4 +74,10 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'alerts' => StockAlert::query()->latest('triggered_at')->limit(10)->get(),
         ]);
     })->name('inventory.index');
+
+    Route::get('/fleet', function (FleetService $fleetService) {
+        return Inertia::render('Fleet/Index', [
+            'utilization' => $fleetService->utilizationReport(),
+        ]);
+    })->name('fleet.index');
 });

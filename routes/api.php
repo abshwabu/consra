@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\FinanceReportController;
+use App\Http\Controllers\Api\V1\FleetController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\ProjectController;
@@ -169,6 +170,17 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/transfer', [InventoryController::class, 'transfer']);
             Route::get('/warehouses/{warehouse}/items/{item}/balance', [InventoryController::class, 'balance']);
             Route::get('/projects/{project}/boq-variance', [InventoryController::class, 'boqVariance']);
+        });
+
+        // Module 08: Equipment & Fleet
+        Route::prefix('fleet')->group(function (): void {
+            Route::get('/equipment', [FleetController::class, 'index']);
+            Route::post('/equipment', [FleetController::class, 'store']);
+            Route::post('/equipment/{equipment}/allocate', [FleetController::class, 'allocate']);
+            Route::post('/equipment/{equipment}/usage', [FleetController::class, 'logUsage']);
+            Route::post('/equipment/{equipment}/breakdowns', [FleetController::class, 'reportBreakdown']);
+            Route::post('/breakdowns/{breakdown}/resolve', [FleetController::class, 'resolveBreakdown']);
+            Route::get('/utilization', [FleetController::class, 'utilization']);
         });
     });
 });

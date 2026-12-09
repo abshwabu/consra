@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\DetectOverdueMaintenanceJob;
 use App\Jobs\DetectOverdueTasksJob;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -10,3 +11,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::job(new DetectOverdueTasksJob())->dailyAt('08:00');
+Schedule::job(new DetectOverdueMaintenanceJob())->dailyAt('08:15');
