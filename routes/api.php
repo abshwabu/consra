@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\CompanySettingController;
 use App\Http\Controllers\Api\V1\CostCodeController;
 use App\Http\Controllers\Api\V1\CrewController;
 use App\Http\Controllers\Api\V1\CurrencyController;
+use App\Http\Controllers\Api\V1\DocumentManagementController;
 use App\Http\Controllers\Api\V1\DummyExpenseController;
 use App\Http\Controllers\Api\V1\FinanceReportController;
 use App\Http\Controllers\Api\V1\FleetController;
@@ -32,6 +33,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
     Route::post('/auth/login', [AuthController::class, 'login'])->name('api.v1.auth.login');
+    Route::get('/share-links/{token}', [DocumentManagementController::class, 'accessShareLink'])->name('api.v1.share-links.access');
+    Route::get('/share-links/{token}/download', [DocumentManagementController::class, 'downloadShareLink'])->name('api.v1.share-links.download');
 
     Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
         Route::get('/auth/me', [AuthController::class, 'me'])->name('api.v1.auth.me');
@@ -214,6 +217,32 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/change-orders/{changeOrder}/pdf', [SiteOperationsController::class, 'changeOrderPdf']);
             Route::post('/projects/{project}/meetings', [SiteOperationsController::class, 'storeMeeting']);
             Route::post('/meeting-actions/{actionItem}/convert-to-task', [SiteOperationsController::class, 'convertActionToTask']);
+        });
+
+        // Module 11: Document & Drawing Management
+        Route::prefix('dms')->group(function (): void {
+            Route::get('/search', [DocumentManagementController::class, 'search']);
+            Route::post('/folders', [DocumentManagementController::class, 'storeFolder']);
+            Route::post('/folders/{folder}/permissions', [DocumentManagementController::class, 'setFolderPermission']);
+
+            Route::get('/documents', [DocumentManagementController::class, 'indexDocuments']);
+            Route::post('/documents', [DocumentManagementController::class, 'storeDocument']);
+            Route::post('/documents/{document}/check-out', [DocumentManagementController::class, 'checkOut']);
+            Route::post('/documents/{document}/check-in', [DocumentManagementController::class, 'checkIn']);
+            Route::get('/document-versions/{version}/download', [DocumentManagementController::class, 'downloadDocumentVersion']);
+            Route::get('/document-versions/{version}/preview', [DocumentManagementController::class, 'previewDocumentVersion']);
+
+            Route::get('/drawings', [DocumentManagementController::class, 'indexDrawings']);
+            Route::post('/projects/{project}/drawings', [DocumentManagementController::class, 'storeDrawing']);
+            Route::post('/drawings/{drawing}/revisions', [DocumentManagementController::class, 'addDrawingRevision']);
+            Route::get('/drawing-revisions/{revision}/download', [DocumentManagementController::class, 'downloadDrawingRevision']);
+            Route::get('/drawing-revisions/{revision}/preview', [DocumentManagementController::class, 'previewDrawingRevision']);
+
+            Route::post('/projects/{project}/transmittals', [DocumentManagementController::class, 'storeTransmittal']);
+            Route::post('/projects/{project}/contracts', [DocumentManagementController::class, 'storeContractDocument']);
+            Route::post('/contracts/expiry-reminders', [DocumentManagementController::class, 'runExpiryReminders']);
+
+            Route::post('/share-links', [DocumentManagementController::class, 'createShareLink']);
         });
     });
 });

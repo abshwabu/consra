@@ -70,6 +70,8 @@ class RolesAndPermissionsSeeder extends Seeder
         'hr.manage',
         'site_ops.view',
         'site_ops.manage',
+        'documents.view',
+        'documents.manage',
     ];
 
     public function run(): void
@@ -114,6 +116,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'procurement.view', 'procurement.manage',
                     'fleet.view', 'fleet.manage',
                     'site_ops.view', 'site_ops.manage',
+                    'documents.view', 'documents.manage',
                 ],
                 'Site Engineer' => [
                     'company.view', 'attachments.view', 'attachments.create',
@@ -121,6 +124,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'approvals.view', 'expenses.view', 'expenses.create',
                     'projects.view', 'wbs.view', 'wbs.manage',
                     'site_ops.view', 'site_ops.manage',
+                    'documents.view', 'documents.manage',
                 ],
                 'Foreman' => [
                     'company.view', 'attachments.view', 'attachments.create',
@@ -177,6 +181,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     'wbs.view',
                     'budgets.view',
                     'finance.view',
+                    'documents.view',
                 ],
             ];
 

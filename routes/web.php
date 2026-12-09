@@ -4,7 +4,11 @@ use App\Http\Resources\ProjectResource;
 use App\Http\Resources\TaskDependencyResource;
 use App\Http\Resources\WbsItemResource;
 use App\Models\ChangeOrder;
+use App\Models\ContractDocument;
 use App\Models\DailySiteReport;
+use App\Models\Document;
+use App\Models\DocumentFolder;
+use App\Models\Drawing;
 use App\Models\Employee;
 use App\Models\PayrollRun;
 use App\Models\Project;
@@ -102,4 +106,13 @@ Route::middleware(['auth', 'tenant'])->group(function (): void {
             'rfis' => Rfi::query()->latest()->limit(15)->get(),
         ]);
     })->name('site-ops.index');
+
+    Route::get('/documents', function () {
+        return Inertia::render('Documents/Index', [
+            'documents' => Document::query()->with('currentVersion')->latest()->limit(25)->get(),
+            'drawings' => Drawing::query()->with('currentRevision')->latest()->limit(25)->get(),
+            'contractDocuments' => ContractDocument::query()->orderBy('expiry_date')->limit(25)->get(),
+            'folders' => DocumentFolder::query()->orderBy('name')->get(),
+        ]);
+    })->name('documents.index');
 });
